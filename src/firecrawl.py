@@ -1,10 +1,10 @@
 import os
-from firecrawl import FirecrawlApp , ScrapeOptions
+from firecrawl import FirecrawlApp , V1ScrapeOptions
 from dotenv import load_dotenv
 
 load_dotenv()
 
-class FirceCrawlService:
+class FirecrawlService:
     def __init__(self):
         api_key = os.getenv("FIRECRAWL_API_KEY")
         if not api_key:
@@ -16,9 +16,7 @@ class FirceCrawlService:
             result =self.app.search(
                 query=query,
                 limit=num_results,
-                scrape_options=ScrapeOptions(
-                    format=["markdown"]
-                )
+                scrape_options={"formats": ["markdown"]}
             )
             return result
         except Exception as e:
